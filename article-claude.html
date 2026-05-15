@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claudeって何？ChatGPTとの違いをわかりやすく解説【2026年版】</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: #f7f8fa;
+      color: #222;
+      line-height: 1.8;
+    }
+
+    .site-header {
+      background: #0f172a;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .site-header .logo {
+      color: #38bdf8;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .site-header .tagline {
+      color: #64748b;
+      font-size: 0.75rem;
+    }
+
+    .breadcrumb {
+      max-width: 780px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      font-size: 0.78rem;
+      color: #888;
+    }
+    .breadcrumb a { color: #888; text-decoration: none; }
+    .breadcrumb span { margin: 0 6px; }
+
+    .container {
+      max-width: 780px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* ヒーロー */
+    .article-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      border-radius: 14px;
+      padding: 36px;
+      margin-bottom: 24px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .article-header::after {
+      content: 'AI';
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(56, 189, 248, 0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .article-category {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .article-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      flex-wrap: wrap;
+    }
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .author-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* リード */
+    .lead-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      line-height: 1.9;
+    }
+
+    /* 目次 */
+    .toc {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .toc-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toc ol {
+      padding-left: 20px;
+      font-size: 0.87rem;
+      color: #3b82f6;
+      line-height: 2;
+    }
+    .toc ol li { cursor: pointer; }
+
+    /* 本文 */
+    .article-body {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin: 40px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: #38bdf8;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e40af;
+      margin: 28px 0 10px;
+      padding: 8px 14px;
+      background: #eff6ff;
+      border-radius: 6px;
+    }
+
+    p { margin-bottom: 16px; font-size: 0.97rem; }
+    strong { color: #0f172a; }
+
+    /* AI比較カード */
+    .ai-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .ai-card {
+      border-radius: 12px;
+      padding: 20px;
+      border: 2px solid transparent;
+    }
+    .ai-card.claude {
+      background: #f0f9ff;
+      border-color: #38bdf8;
+    }
+    .ai-card.chatgpt {
+      background: #f0fdf4;
+      border-color: #4ade80;
+    }
+    .ai-card-name {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .ai-card.claude .ai-card-name { color: #0369a1; }
+    .ai-card.chatgpt .ai-card-name { color: #15803d; }
+    .ai-card-company {
+      font-size: 0.75rem;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .ai-card p {
+      font-size: 0.88rem;
+      margin-bottom: 0;
+      color: #444;
+    }
+
+    /* 比較テーブル */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .compare-table th {
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .compare-table th:first-child { background: #f1f5f9; color: #475569; text-align: left; }
+    .compare-table th.col-claude { background: #0369a1; color: #fff; }
+    .compare-table th.col-chatgpt { background: #15803d; color: #fff; }
+    .compare-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .compare-table td:first-child { text-align: left; font-weight: 600; color: #334155; background: #f8fafc; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .good { color: #15803d; font-weight: 700; }
+    .ok { color: #d97706; font-weight: 700; }
+    .weak { color: #dc2626; font-weight: 700; }
+
+    /* 使い分けボックス */
+    .use-case {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .use-box {
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .use-box.claude-box { background: #f0f9ff; border: 1px solid #bae6fd; }
+    .use-box.chatgpt-box { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .use-box-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .use-box.claude-box .use-box-title { color: #0369a1; }
+    .use-box.chatgpt-box .use-box-title { color: #15803d; }
+    .use-box ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .use-box ul li::before {
+      content: '▶ ';
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+
+    /* 結論ボックス */
+    .conclusion-box {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      color: #fff;
+      border-radius: 12px;
+      padding: 28px 30px;
+      margin-top: 36px;
+      text-align: center;
+    }
+    .conclusion-box .main-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+    .conclusion-box p { color: #94a3b8; margin-bottom: 0; font-size: 0.92rem; }
+
+    .article-footer {
+      margin-top: 24px;
+      padding: 20px 24px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      font-size: 0.82rem;
+      color: #888;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .ai-compare, .use-case { grid-template-columns: 1fr; }
+      .article-header { padding: 24px 20px; }
+      .article-title { font-size: 1.3rem; }
+      .article-body { padding: 24px 18px; }
+      .article-header::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo">GameTech Lab</span>
+  <span class="tagline">ゲーム・IT・ガジェットを、もっとわかりやすく</span>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">ホーム</a><span>›</span>
+  <a href="#">AI・テクノロジー</a><span>›</span>
+  ClaudeとChatGPTの違い
+</div>
+
+<div class="container">
+
+  <div class="article-header">
+    <span class="article-category">AI入門</span>
+    <h1 class="article-title">Claudeって何？<br>ChatGPTとの違いをわかりやすく解説【2026年版】</h1>
+    <div class="article-meta">
+      <div class="author">
+        <div class="author-icon">N</div>
+        <span>nino</span>
+      </div>
+      <span>2026年5月15日</span>
+      <span>📖 約5分で読めます</span>
+    </div>
+  </div>
+
+  <div class="lead-box">
+    「ClaudeってChatGPTと何が違うの？」——AIツールに興味はあるけど種類が多くて分からない、という方のために<strong>2つのAIの違いを具体的に比較</strong>します。どちらを使えばいいか迷っている方は、この記事を読めばすっきり解決できます。
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">📋 この記事の目次</div>
+    <ol>
+      <li>Claudeとは？</li>
+      <li>ChatGPTとは？</li>
+      <li>ClaudeとChatGPTの主な違い</li>
+      <li>こんな使い方に向いている（使い分け）</li>
+      <li>結論：どちらを使えばいいか</li>
+    </ol>
+  </div>
+
+  <div class="article-body">
+
+    <h2>Claudeとは？</h2>
+
+    <p>ClaudeはAmerican AIスタートアップ「<strong>Anthropic（アンソロピック）</strong>」が開発したAIアシスタントです。2023年に公開され、日本でも急速にユーザーが増えています。</p>
+
+    <p><strong>claude.ai</strong> にアクセスすればブラウザから無料で使えます。Googleアカウントでログインするだけで始められる手軽さも特徴のひとつです。</p>
+
+    <div class="ai-compare">
+      <div class="ai-card claude">
+        <div class="ai-card-name">🤖 Claude</div>
+        <div class="ai-card-company">Anthropic 提供</div>
+        <p>文章の自然さと長文処理が強み。ビジネス文書や記事作成に向いている。</p>
+      </div>
+      <div class="ai-card chatgpt">
+        <div class="ai-card-name">💬 ChatGPT</div>
+        <div class="ai-card-company">OpenAI 提供</div>
+        <p>Web検索・画像生成が得意。最新情報の収集や多機能な用途に向いている。</p>
+      </div>
+    </div>
+
+    <h2>ClaudeとChatGPTの主な違い</h2>
+
+    <h3>① 文章の「質」と「トーン」</h3>
+    <p>Claudeは<strong>文章の自然さと丁寧さ</strong>に定評があります。特に長文のライティングや、報告書・メールなどのビジネス文書を生成する際に、人間が書いたような自然な文体になりやすいと評価されています。</p>
+    <p>ChatGPTは情報の整理・要約・箇条書きが得意とされており、スピーディーにアウトラインを作りたいときに向いています。</p>
+
+    <h3>② 情報の「正確さ」への姿勢</h3>
+    <p>Claudeは「わからないことはわからないと言う」姿勢が比較的強く、不確かな情報を自信満々に話す<strong>ハルシネーション（誤情報生成）が少ない</strong>とされています。正確性を重視する用途に向いています。</p>
+    <p>ChatGPTはWeb検索機能を使えば最新情報を取得できる点で優れており、リアルタイム情報が必要な場面に強みがあります。</p>
+
+    <h3>③ 使える「文脈の長さ」</h3>
+    <p>AIには一度の会話で処理できる文章量（コンテキストウィンドウ）の上限があります。Claudeはこの上限が非常に大きく、<strong>長いPDFや大量のテキストを一度に貼り付けて要約・解説を頼める</strong>のが強みです。</p>
+
+    <h3>④ 料金体系</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th></th>
+        <th class="col-claude">Claude</th>
+        <th class="col-chatgpt">ChatGPT</th>
+      </tr>
+      <tr>
+        <td>無料プラン</td>
+        <td>あり（claude.ai）</td>
+        <td>あり（chatgpt.com）</td>
+      </tr>
+      <tr>
+        <td>有料プラン</td>
+        <td>Claude Pro<br>月約3,000円</td>
+        <td>ChatGPT Plus<br>月約3,000円</td>
+      </tr>
+      <tr>
+        <td>文章生成の質</td>
+        <td><span class="good">◎ 非常に高い</span></td>
+        <td><span class="ok">○ 高い</span></td>
+      </tr>
+      <tr>
+        <td>長文処理</td>
+        <td><span class="good">◎ 非常に得意</span></td>
+        <td><span class="ok">○ 得意</span></td>
+      </tr>
+      <tr>
+        <td>最新情報の取得</td>
+        <td><span class="weak">△ 限定的</span></td>
+        <td><span class="good">◎ Web検索対応</span></td>
+      </tr>
+      <tr>
+        <td>画像生成</td>
+        <td><span class="weak">△ 限定的</span></td>
+        <td><span class="good">◎ DALL-E連携</span></td>
+      </tr>
+    </table>
+
+    <h2>こんな使い方に向いている</h2>
+
+    <div class="use-case">
+      <div class="use-box claude-box">
+        <div class="use-box-title">🤖 Claudeが向いている用途</div>
+        <ul>
+          <li>ブログ記事・レポートの作成</li>
+          <li>ビジネスメール・文書の生成</li>
+          <li>長いPDFや資料の要約</li>
+          <li>文章の校正・リライト</li>
+          <li>議事録・提案書の作成</li>
+        </ul>
+      </div>
+      <div class="use-box chatgpt-box">
+        <div class="use-box-title">💬 ChatGPTが向いている用途</div>
+        <ul>
+          <li>最新ニュースの検索・収集</li>
+          <li>画像生成（DALL-E連携）</li>
+          <li>プラグインを使った外部連携</li>
+          <li>コードの生成・デバッグ</li>
+          <li>アイデアを素早く出したいとき</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>結論：どちらを使えばいいか</h2>
+
+    <p>迷ったときのシンプルな基準はこれです。</p>
+
+    <div class="conclusion-box">
+      <div class="main-text">「文章を書くならClaude、調べ物をするならChatGPT」</div>
+      <p>どちらも無料で使えるので、両方を用途に応じて使い分けるのが2026年現在の賢い活用法です。</p>
+    </div>
+
+    <p style="margin-top:28px;">AIをまだ使ったことがない方は、まずClaudeにアクセスして「自己紹介文を書いて」「この文章をわかりやすく直して」など、身近な依頼から試してみてください。思っているよりずっと使いやすいはずです。</p>
+
+  </div>
+
+  <div class="article-footer">
+    この記事はサンプルポートフォリオです。ライター：nino
+  </div>
+
+</div>
+</body>
+</html>

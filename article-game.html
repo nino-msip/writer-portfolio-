@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スマホゲームを始めたい人へ：2026年おすすめ無料ゲーム5選</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: #f7f8fa;
+      color: #222;
+      line-height: 1.8;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      background: #1a1a2e;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .site-header .logo {
+      color: #e94560;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .site-header .tagline {
+      color: #aaa;
+      font-size: 0.75rem;
+      margin-left: 4px;
+    }
+
+    /* パンくず */
+    .breadcrumb {
+      max-width: 780px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      font-size: 0.78rem;
+      color: #888;
+    }
+    .breadcrumb a { color: #888; text-decoration: none; }
+    .breadcrumb a:hover { color: #e94560; }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* メインレイアウト */
+    .container {
+      max-width: 780px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* 記事ヘッダー */
+    .article-header {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 36px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .article-category {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    .article-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111;
+      margin-bottom: 16px;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: #888;
+      flex-wrap: wrap;
+    }
+    .article-meta .author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .author-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e94560, #1a1a2e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* リード文ボックス */
+    .lead-box {
+      background: #f0f4ff;
+      border-left: 4px solid #4361ee;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.9;
+    }
+
+    /* 本文 */
+    .article-body {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      border-left: 5px solid #e94560;
+      padding-left: 14px;
+      margin: 40px 0 18px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 32px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #e94560;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    p { margin-bottom: 16px; font-size: 0.97rem; }
+
+    /* ゲームカード */
+    .game-card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin: 20px 0 32px;
+      background: #fafafa;
+      position: relative;
+    }
+    .game-number {
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+    .game-card h3 {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .game-card .recommend {
+      font-size: 0.82rem;
+      color: #555;
+      background: #fff3f5;
+      border: 1px solid #fdd;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #ddd;
+      font-size: 0.83rem;
+    }
+    .game-meta-item {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 4px 10px;
+      color: #444;
+    }
+    .game-meta-item strong { color: #1a1a2e; }
+
+    /* 星評価 */
+    .stars { color: #f5a623; letter-spacing: 2px; }
+    .stars-empty { color: #ddd; }
+
+    /* チェックポイントボックス */
+    .point-box {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .point-box-title {
+      font-weight: 800;
+      color: #e65100;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .point-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .point-box ul li {
+      font-size: 0.93rem;
+      padding-left: 22px;
+      position: relative;
+    }
+    .point-box ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #43a047;
+      font-weight: 700;
+    }
+
+    /* まとめテーブル */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #eee;
+    }
+    tr:nth-child(even) td { background: #f7f8fa; }
+
+    /* まとめボックス */
+    .summary-box {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      border-radius: 12px;
+      padding: 28px 30px;
+      margin-top: 40px;
+    }
+    .summary-box h2 {
+      color: #fff;
+      border-left-color: #e94560;
+      margin-top: 0;
+    }
+    .summary-box p { color: #ccc; }
+
+    /* フッター */
+    .article-footer {
+      margin-top: 24px;
+      padding: 20px 24px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      font-size: 0.82rem;
+      color: #888;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .article-header { padding: 24px 20px; }
+      .article-title { font-size: 1.35rem; }
+      .article-body { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="logo">GameTech Lab</a>
+  <span class="tagline">ゲーム・IT・ガジェットを、もっとわかりやすく</span>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">ホーム</a><span>›</span>
+  <a href="#">スマホゲーム</a><span>›</span>
+  おすすめ無料ゲーム5選
+</div>
+
+<div class="container">
+
+  <div class="article-header">
+    <span class="article-category">スマホゲーム</span>
+    <h1 class="article-title">スマホゲームを始めたい人へ：2026年おすすめ無料ゲーム5選</h1>
+    <div class="article-meta">
+      <div class="author">
+        <div class="author-icon">N</div>
+        <span>nino</span>
+      </div>
+      <span>2026年5月15日</span>
+      <span>📖 約5分で読めます</span>
+    </div>
+  </div>
+
+  <div class="lead-box">
+    スマホゲームに興味はあるけど「種類が多すぎて何から始めればいいか分からない」という方は多いのではないでしょうか。この記事では、ゲーム開発の実務経験を持つ筆者が<strong>初心者でも安心して楽しめる無料ゲーム5本</strong>を厳選して紹介します。課金しなくても十分に楽しめるものだけを選んでいます。
+  </div>
+
+  <div class="article-body">
+
+    <h2>スマホゲームを始める前に知っておきたいこと</h2>
+
+    <p>スマホゲームの多くは「基本無料・アイテム課金」という形式です。ゲーム自体のダウンロードと基本プレイは無料ですが、キャラクターや装備を入手する「ガチャ」に課金できる仕組みになっています。</p>
+
+    <p>課金は任意なので、<strong>無課金でも十分楽しめるゲームを選ぶのが初心者のコツ</strong>です。今回紹介する5本は、その条件をクリアしたものだけです。</p>
+
+    <h2>2026年おすすめ無料スマホゲーム5選</h2>
+
+    <!-- ゲーム1 -->
+    <div class="game-card">
+      <div class="game-number">No.1</div>
+      <h3>原神（げんしん）｜王道オープンワールドRPG</h3>
+      <span class="recommend">🎯 景色の綺麗なゲームがしたい・ストーリーを楽しみたい人に</span>
+      <p>広大なオープンワールドを自由に探索できるアクションRPGです。グラフィックがコンシューマーゲーム並みに美しく、スマホゲームとは思えないクオリティ。メインストーリーは無料で読み進めることができ、世界観やキャラクターに没入できるのが最大の魅力です。</p>
+      <p>操作はタップと画面スワイプで直感的に動かせるので、ゲーム初心者でも問題ありません。</p>
+      <div class="game-meta">
+        <div class="game-meta-item"><strong>ジャンル</strong> アクションRPG</div>
+        <div class="game-meta-item"><strong>目安プレイ時間</strong> 30〜60分/日</div>
+        <div class="game-meta-item"><strong>無課金の楽しさ</strong> <span class="stars">★★★★</span><span class="stars-empty">★</span></div>
+      </div>
+    </div>
+
+    <!-- ゲーム2 -->
+    <div class="game-card">
+      <div class="game-number">No.2</div>
+      <h3>パズル&ドラゴンズ（パズドラ）｜頭を使うパズルRPG</h3>
+      <span class="recommend">🎯 隙間時間にサクッと遊びたい・パズルゲームが好きな人に</span>
+      <p>2012年のリリースから10年以上愛され続けている、日本のスマホゲームを代表する1本。ドロップを3つ以上つなげて消す「パズル」でモンスターを倒すシンプルな仕組みですが、上達するほど奥深さが増していきます。</p>
+      <p>1プレイが3〜5分で終わるため、<strong>通勤・通学のスキマ時間に最適</strong>です。</p>
+      <div class="game-meta">
+        <div class="game-meta-item"><strong>ジャンル</strong> パズルRPG</div>
+        <div class="game-meta-item"><strong>目安プレイ時間</strong> 15〜30分/日</div>
+        <div class="game-meta-item"><strong>無課金の楽しさ</strong> <span class="stars">★★★★★</span></div>
+      </div>
+    </div>
+
+    <!-- ゲーム3 -->
+    <div class="game-card">
+      <div class="game-number">No.3</div>
+      <h3>モンスターストライク（モンスト）｜友達と遊べるマルチプレイ</h3>
+      <span class="recommend">🎯 友人と一緒に遊びたい・ワイワイできるゲームがしたい人に</span>
+      <p>「引いて飛ばす」という直感的な操作でモンスターを弾くシューティングゲーム。最大4人でオンライン協力プレイができるのが最大の特徴で、友人や家族と一緒に楽しめる点で他のゲームと一線を画しています。</p>
+      <p>ゲーム内で配布されるアイテムが多く、<strong>無課金でも十分にコンテンツを楽しめます</strong>。</p>
+      <div class="game-meta">
+        <div class="game-meta-item"><strong>ジャンル</strong> アクション（マルチ）</div>
+        <div class="game-meta-item"><strong>目安プレイ時間</strong> 20〜40分/日</div>
+        <div class="game-meta-item"><strong>無課金の楽しさ</strong> <span class="stars">★★★★★</span></div>
+      </div>
+    </div>
+
+    <!-- ゲーム4 -->
+    <div class="game-card">
+      <div class="game-number">No.4</div>
+      <h3>ポケモンGO｜外に出るのが楽しくなるARゲーム</h3>
+      <span class="recommend">🎯 散歩や運動のついでに楽しみたい・ポケモンが好きな人に</span>
+      <p>スマホのGPS機能を使い、現実世界を歩き回りながらポケモンを集めるゲーム。「歩くこと」がゲームの進行につながるため、運動不足の解消にも役立ちます。</p>
+      <p>公園やランドマーク付近ではレアなポケモンが出現することが多く、<strong>近所の散歩が一気に楽しくなる体験</strong>ができます。</p>
+      <div class="game-meta">
+        <div class="game-meta-item"><strong>ジャンル</strong> 位置情報AR</div>
+        <div class="game-meta-item"><strong>目安プレイ時間</strong> 散歩のついで</div>
+        <div class="game-meta-item"><strong>無課金の楽しさ</strong> <span class="stars">★★★★</span><span class="stars-empty">★</span></div>
+      </div>
+    </div>
+
+    <!-- ゲーム5 -->
+    <div class="game-card">
+      <div class="game-number">No.5</div>
+      <h3>プロジェクトセカイ（プロセカ）｜音楽好きに刺さるリズムゲーム</h3>
+      <span class="recommend">🎯 音楽・ボカロが好き・リズムゲームに挑戦したい人に</span>
+      <p>初音ミクをはじめとするボーカロイド楽曲を中心に、画面上に流れてくるノーツをタップするリズムゲームです。難易度が「EASY」から「MASTER」まで4段階あるので、リズムゲーム初心者でもすぐに楽しめます。</p>
+      <p>ストーリーパートも読み応えがあり、キャラクターに愛着がわくのも魅力の一つです。</p>
+      <div class="game-meta">
+        <div class="game-meta-item"><strong>ジャンル</strong> リズムゲーム</div>
+        <div class="game-meta-item"><strong>目安プレイ時間</strong> 15〜30分/日</div>
+        <div class="game-meta-item"><strong>無課金の楽しさ</strong> <span class="stars">★★★★</span><span class="stars-empty">★</span></div>
+      </div>
+    </div>
+
+    <h2>自分に合ったゲームを選ぶ3つのポイント</h2>
+
+    <p>紹介した5本から迷ったら、以下の基準で選んでみてください。</p>
+
+    <div class="point-box">
+      <div class="point-box-title">⏱ ① 1日に使える時間で選ぶ</div>
+      <ul>
+        <li>時間が少ない（〜15分）→ パズドラ、プロセカ</li>
+        <li>時間がある（30分以上）→ 原神、モンスト</li>
+      </ul>
+    </div>
+
+    <div class="point-box">
+      <div class="point-box-title">👥 ② 一人派か、みんなでやりたいかで選ぶ</div>
+      <ul>
+        <li>一人でじっくり → 原神、パズドラ、プロセカ</li>
+        <li>誰かと一緒に → モンスト、ポケモンGO</li>
+      </ul>
+    </div>
+
+    <div class="point-box">
+      <div class="point-box-title">🏠 ③ 室内か、外出ついでかで選ぶ</div>
+      <ul>
+        <li>家で遊ぶ → 原神、パズドラ、モンスト、プロセカ</li>
+        <li>外で遊ぶ → ポケモンGO</li>
+      </ul>
+    </div>
+
+    <div class="summary-box">
+      <h2>まとめ</h2>
+      <table style="margin-top:16px;">
+        <tr>
+          <th>ゲーム名</th>
+          <th>向いている人</th>
+        </tr>
+        <tr>
+          <td style="color:#fff;">原神</td>
+          <td style="color:#ccc;">グラフィック・ストーリー重視</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;">パズドラ</td>
+          <td style="color:#ccc;">スキマ時間に手軽に</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;">モンスト</td>
+          <td style="color:#ccc;">友人と一緒に</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;">ポケモンGO</td>
+          <td style="color:#ccc;">外出・運動のついでに</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;">プロセカ</td>
+          <td style="color:#ccc;">音楽・リズムゲーム好き</td>
+        </tr>
+      </table>
+      <p style="margin-top:20px;">まずは1本、気になるものをダウンロードするところから始めてみてください。無料なので、合わなければすぐに削除できます。気軽に試してみましょう。</p>
+    </div>
+
+  </div>
+
+  <div class="article-footer">
+    この記事はサンプルポートフォリオです。ライター：nino
+  </div>
+
+</div>
+</body>
+</html>
